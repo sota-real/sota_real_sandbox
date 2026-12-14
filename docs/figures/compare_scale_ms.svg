@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, sans-serif">
+<rect width="960" height="460" fill="#ffffff"/>
+<text x="24" y="30" font-size="18" font-weight="700" fill="#0f172a">并发与文件 IO（越低越好）</text>
+<text x="24" y="50" font-size="11" fill="#64748b">1 MiB 文本读写；每轮校验内容长度；取自 docs/metrics/raw/summary.json</text>
+<g transform="translate(24,70)">
+<rect width="440" height="170" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="16" y="26" font-size="14" font-weight="600" fill="#0f172a">并发创建 5 个（总耗时）</text>
+<text x="16" y="61" font-size="12" fill="#334155">E2B</text>
+<rect x="112" y="48" width="37.5" height="18" rx="4" fill="#2563eb"/>
+<text x="157.5" y="61" font-size="11" fill="#475569">544.5 ms</text>
+<text x="16" y="91" font-size="12" fill="#334155">Daytona</text>
+<rect x="112" y="78" width="69.9" height="18" rx="4" fill="#f59e0b"/>
+<text x="189.9" y="91" font-size="11" fill="#475569">1015.5 ms</text>
+<text x="16" y="121" font-size="12" fill="#334155">OpenSandbox</text>
+<rect x="112" y="108" width="240.0" height="18" rx="4" fill="#10b981"/>
+<text x="360.0" y="121" font-size="11" fill="#475569">3486.3 ms</text>
+</g>
+<g transform="translate(494,70)">
+<rect width="440" height="170" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="16" y="26" font-size="14" font-weight="600" fill="#0f172a">池预热 3 个（总耗时）</text>
+<text x="16" y="61" font-size="12" fill="#334155">E2B</text>
+<rect x="112" y="48" width="19.2" height="18" rx="4" fill="#2563eb"/>
+<text x="139.2" y="61" font-size="11" fill="#475569">174.4 ms</text>
+<text x="16" y="91" font-size="12" fill="#334155">Daytona</text>
+<rect x="112" y="78" width="79.2" height="18" rx="4" fill="#f59e0b"/>
+<text x="199.2" y="91" font-size="11" fill="#475569">721.0 ms</text>
+<text x="16" y="121" font-size="12" fill="#334155">OpenSandbox</text>
+<rect x="112" y="108" width="240.0" height="18" rx="4" fill="#10b981"/>
+<text x="360.0" y="121" font-size="11" fill="#475569">2185.4 ms</text>
+</g>
+<g transform="translate(24,260)">
+<rect width="440" height="170" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="16" y="26" font-size="14" font-weight="600" fill="#0f172a">写 1 MiB 中位数</text>
+<text x="16" y="61" font-size="12" fill="#334155">E2B</text>
+<rect x="112" y="48" width="85.3" height="18" rx="4" fill="#2563eb"/>
+<text x="205.3" y="61" font-size="11" fill="#475569">151.8 ms</text>
+<text x="16" y="91" font-size="12" fill="#334155">Daytona</text>
+<rect x="112" y="78" width="240.0" height="18" rx="4" fill="#f59e0b"/>
+<text x="360.0" y="91" font-size="11" fill="#475569">427.1 ms</text>
+<text x="16" y="121" font-size="12" fill="#334155">OpenSandbox</text>
+<rect x="112" y="108" width="99.0" height="18" rx="4" fill="#10b981"/>
+<text x="219.0" y="121" font-size="11" fill="#475569">176.2 ms</text>
+</g>
+<g transform="translate(494,260)">
+<rect width="440" height="170" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="16" y="26" font-size="14" font-weight="600" fill="#0f172a">读 1 MiB 中位数</text>
+<text x="16" y="61" font-size="12" fill="#334155">E2B</text>
+<rect x="112" y="48" width="24.7" height="18" rx="4" fill="#2563eb"/>
+<text x="144.7" y="61" font-size="11" fill="#475569">59.6 ms</text>
+<text x="16" y="91" font-size="12" fill="#334155">Daytona</text>
+<rect x="112" y="78" width="240.0" height="18" rx="4" fill="#f59e0b"/>
+<text x="360.0" y="91" font-size="11" fill="#475569">578.3 ms</text>
+<text x="16" y="121" font-size="12" fill="#334155">OpenSandbox</text>
+<rect x="112" y="108" width="94.4" height="18" rx="4" fill="#10b981"/>
+<text x="214.4" y="121" font-size="11" fill="#475569">227.4 ms</text>
+</g>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="290" viewBox="0 0 960 290" font-family="Noto Sans CJK SC, Source Han Sans SC, PingFang SC, sans-serif">
+<rect width="960" height="290" fill="#ffffff"/>
+<text x="24" y="30" font-size="18" font-weight="700" fill="#0f172a">隔离强度评分</text>
+<text x="24" y="50" font-size="11" fill="#64748b">权重：跨沙箱文件/进程/网络 15+15+15，宿主机文件 20，LAN 不可达 15，非 root 10，只读根盘 5，独立内核 5</text>
+<g transform="translate(24,70)">
+<rect width="912" height="190" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="16" y="26" font-size="14" font-weight="600" fill="#0f172a">隔离强度评分（0–100，越高越好）</text>
+<text x="16" y="61" font-size="12" fill="#334155">E2B</text>
+<rect x="112" y="48" width="712.0" height="18" rx="4" fill="#2563eb"/>
+<text x="832.0" y="61" font-size="11" fill="#475569">100.0 分</text>
+<text x="16" y="91" font-size="12" fill="#334155">Daytona</text>
+<rect x="112" y="78" width="569.6" height="18" rx="4" fill="#f59e0b"/>
+<text x="689.6" y="91" font-size="11" fill="#475569">80.0 分</text>
+<text x="16" y="121" font-size="12" fill="#334155">OpenSandbox</text>
+<rect x="112" y="108" width="462.8" height="18" rx="4" fill="#10b981"/>
+<text x="582.8" y="121" font-size="11" fill="#475569">65.0 分</text>
+</g>
+</svg>

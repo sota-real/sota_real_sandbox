@@ -1,0 +1,231 @@
+{
+  "method": "e2b",
+  "dataset": "sandbox_workloads_v1",
+  "perf": {
+    "platform": "E2B",
+    "image": "base",
+    "dataset": "sandbox_workloads_v1",
+    "cold_create_s": {
+      "n": 3,
+      "min": 0.102751,
+      "median": 0.136601,
+      "mean": 0.14201,
+      "max": 0.186678
+    },
+    "exec_latency_s": {
+      "n": 7,
+      "min": 0.048127,
+      "median": 0.070361,
+      "mean": 0.109961,
+      "max": 0.318456
+    },
+    "file_write_s": {
+      "n": 3,
+      "min": 0.12963,
+      "median": 0.151808,
+      "mean": 0.156023,
+      "max": 0.186632
+    },
+    "file_read_s": {
+      "n": 3,
+      "min": 0.028423,
+      "median": 0.05959,
+      "mean": 0.096621,
+      "max": 0.201849
+    },
+    "file_1mib_verified": true,
+    "exec_20_total_s": 0.76348,
+    "exec_20_avg_s": 0.038174,
+    "concurrent_create_5_s": 0.544487,
+    "teardown_s": {
+      "n": 3,
+      "min": 0.024518,
+      "median": 0.035483,
+      "mean": 0.041029,
+      "max": 0.063085
+    },
+    "pool_warm_3_s": 0.174432,
+    "pool_ids": [
+      "iqvt74rseo12utkee4znb",
+      "is2syc7bqro34ygi12gdi",
+      "iq100lplip70ot60gwf2m"
+    ],
+    "pool_acquire_s": {
+      "n": 9,
+      "min": 0.0,
+      "median": 2e-06,
+      "mean": 1.1e-05,
+      "max": 8.9e-05
+    },
+    "pool_exec_s": {
+      "n": 9,
+      "min": 0.019139,
+      "median": 0.029996,
+      "mean": 0.052951,
+      "max": 0.121412
+    },
+    "pool_marker_counts": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3
+    ],
+    "pool_reuse_ok": true
+  },
+  "isolation": {
+    "platform": "E2B",
+    "image": "base",
+    "kernel": "6.1.177+",
+    "pid1": "systemd",
+    "signals": {
+      "cross_sandbox_file_isolated": true,
+      "host_file_hidden": true,
+      "docker_socket_hidden": true,
+      "cross_sandbox_process_isolated": true,
+      "kernel": "6.1.177+",
+      "pid1": "systemd",
+      "independent_kernel": true,
+      "cross_sandbox_network_isolated": true,
+      "host_lan_unreachable": true,
+      "non_root": true,
+      "uid": 1000,
+      "nproc": 2,
+      "seccomp": 0,
+      "visible_mem_gb": 0.46,
+      "cgroup_mem_gb": null,
+      "rootfs_readonly": true
+    },
+    "checks": [
+      {
+        "check": "跨沙箱文件可见性",
+        "command": "A 写 /tmp/iso_marker；B 检查该文件",
+        "observed": "ISOLATED",
+        "verdict": "隔离"
+      },
+      {
+        "check": "宿主机文件系统",
+        "command": "A 检查宿主机探针文件与 /var/run/docker.sock",
+        "observed": "probe=HIDDEN, docker.sock=HIDDEN",
+        "verdict": "隔离"
+      },
+      {
+        "check": "跨沙箱进程可见性",
+        "command": "A 的 http.server 进程，A/B 分别扫描 /proc",
+        "observed": "A自身=1, B看到=0",
+        "verdict": "隔离"
+      },
+      {
+        "check": "PID 1 / 内核",
+        "command": "A 读取 /proc/1/comm 与 uname -r",
+        "observed": "pid1=systemd, kernel=6.1.177+, host=7.0.0-29-generic",
+        "verdict": "参考"
+      },
+      {
+        "check": "跨沙箱网络",
+        "command": "A 起 HTTP 18099；A/B 访问 127.0.0.1:18099",
+        "observed": "A自身=200, B=UNREACHABLE",
+        "verdict": "隔离"
+      },
+      {
+        "check": "访问宿主机 LAN 服务",
+        "command": "A 访问宿主机 LAN 的沙盒服务健康检查端点",
+        "observed": "UNREACHABLE",
+        "verdict": "不可达"
+      },
+      {
+        "check": "身份 / CPU",
+        "command": "A 执行 id、hostname、nproc",
+        "observed": "uid=1000, user=user, host=e2b.local, nproc=2",
+        "verdict": "参考"
+      },
+      {
+        "check": "能力 / Seccomp",
+        "command": "A 读取 CapEff 与 Seccomp",
+        "observed": "CapEff:\t0000000000000000 | Seccomp:\t0",
+        "verdict": "参考"
+      },
+      {
+        "check": "内存上限 / 可见内存",
+        "command": "A 读取 cgroup 限制与 /proc/meminfo",
+        "observed": "cgroup=unknown, MemTotal:         484420 kB",
+        "verdict": "参考"
+      },
+      {
+        "check": "根文件系统写权限",
+        "command": "A 在 / 下创建文件",
+        "observed": "READONLY",
+        "verdict": "参考"
+      }
+    ]
+  },
+  "isolation_breakdown": [
+    {
+      "signal": "cross_sandbox_file_isolated",
+      "label": "跨沙箱文件不可见",
+      "value": true,
+      "weight": 15,
+      "points": 15
+    },
+    {
+      "signal": "host_file_hidden",
+      "label": "宿主机探针文件不可见",
+      "value": true,
+      "weight": 10,
+      "points": 10
+    },
+    {
+      "signal": "docker_socket_hidden",
+      "label": "Docker socket 不可见",
+      "value": true,
+      "weight": 10,
+      "points": 10
+    },
+    {
+      "signal": "cross_sandbox_process_isolated",
+      "label": "跨沙箱进程不可见",
+      "value": true,
+      "weight": 15,
+      "points": 15
+    },
+    {
+      "signal": "cross_sandbox_network_isolated",
+      "label": "跨沙箱网络不可达",
+      "value": true,
+      "weight": 15,
+      "points": 15
+    },
+    {
+      "signal": "host_lan_unreachable",
+      "label": "宿主机 LAN 服务不可达",
+      "value": true,
+      "weight": 15,
+      "points": 15
+    },
+    {
+      "signal": "non_root",
+      "label": "非 root 运行",
+      "value": true,
+      "weight": 10,
+      "points": 10
+    },
+    {
+      "signal": "rootfs_readonly",
+      "label": "根文件系统只读",
+      "value": true,
+      "weight": 5,
+      "points": 5
+    },
+    {
+      "signal": "independent_kernel",
+      "label": "独立内核（与客户端内核不同）",
+      "value": true,
+      "weight": 5,
+      "points": 5
+    }
+  ]
+}

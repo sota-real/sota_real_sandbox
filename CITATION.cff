@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this experiment in your work, please cite it as well as the compared sandbox services."
+title: "sandbox 沙盒运行时 SOTA 实验"
+type: software
+authors:
+  - given-names: "hrzn"
+version: "0.1.0"
+date-released: "2026-12-11"
+license: Apache-2.0
+repository-code: "https://github.com/sota-real/sota_real_sandbox"
+abstract: >-
+  sota_real 系列中的 sandbox 方向。在固定负载与统一评测口径下，对同一内网宿主机上的
+  E2B / Daytona / OpenSandbox 做性能与隔离实测，按用途维护当前时间点的 SOTA 结论。
+  汇总报告见 README.md，项目概况见 docs/overview.md。

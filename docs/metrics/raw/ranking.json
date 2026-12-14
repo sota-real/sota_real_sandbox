@@ -1,0 +1,90 @@
+{
+  "dataset": "sandbox_workloads_v1",
+  "ranking": {
+    "isolation_score": [
+      "e2b",
+      "daytona",
+      "opensandbox"
+    ],
+    "cold_create_median_ms": [
+      "e2b",
+      "daytona",
+      "opensandbox"
+    ],
+    "cold_create_min_ms": [
+      "e2b",
+      "daytona",
+      "opensandbox"
+    ],
+    "exec_median_ms": [
+      "daytona",
+      "e2b",
+      "opensandbox"
+    ],
+    "exec_min_ms": [
+      "daytona",
+      "e2b",
+      "opensandbox"
+    ],
+    "exec_20_avg_ms": [
+      "e2b",
+      "daytona",
+      "opensandbox"
+    ],
+    "file_write_1mib_median_ms": [
+      "e2b",
+      "opensandbox",
+      "daytona"
+    ],
+    "file_read_1mib_median_ms": [
+      "e2b",
+      "opensandbox",
+      "daytona"
+    ],
+    "file_1mib_verified": [
+      "daytona",
+      "e2b",
+      "opensandbox"
+    ],
+    "concurrent_create_5_ms": [
+      "e2b",
+      "daytona",
+      "opensandbox"
+    ],
+    "teardown_median_ms": [
+      "e2b",
+      "daytona",
+      "opensandbox"
+    ],
+    "pool_warm_3_ms": [
+      "e2b",
+      "daytona",
+      "opensandbox"
+    ],
+    "pool_exec_median_ms": [
+      "daytona",
+      "e2b",
+      "opensandbox"
+    ],
+    "pool_reuse_ok": [
+      "daytona",
+      "e2b",
+      "opensandbox"
+    ],
+    "root_writable": [
+      "daytona",
+      "e2b",
+      "opensandbox"
+    ],
+    "isolation_passed_signals": [
+      "e2b",
+      "daytona",
+      "opensandbox"
+    ],
+    "isolation_failed_signals": [
+      "e2b",
+      "daytona",
+      "opensandbox"
+    ]
+  }
+}

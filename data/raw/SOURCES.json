@@ -1,0 +1,5 @@
+{
+  "dataset": "sandbox_workloads_v1",
+  "items": [],
+  "note": "本方向没有外部数据集：评测对象是内网宿主机上的沙盒服务，固定负载见 workloads.json。若未来引入外部压测数据，请按 data/raw/README.md 补充 items。"
+}

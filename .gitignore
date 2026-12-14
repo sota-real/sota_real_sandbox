@@ -221,3 +221,28 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ===== 本项目特定 =====
+# 数据：仓库只保留最小评测数据集及其说明，随仓库提交
+
+# 运行产物与权重
+outputs/*
+!outputs/README.md
+weights/*
+!weights/README.md
+third_party/
+
+# 本地环境与缓存
+.uv/
+*.tmp
+
+# 本地 IDE / 系统文件
+.idea/
+.vscode/
+.DS_Store
+
+# ===== 本地配置（IP / 端口 / 凭据，勿提交）=====
+config.local.env
+config.local.*
+.env
+.env.*

@@ -1,0 +1,52 @@
+{
+  "dataset": "sandbox_workloads_v1",
+  "description": "固定沙盒评测负载：创建 / 执行 / 文件 IO / 并发 / 销毁 / 池化。所有平台跑同一份清单。",
+  "items": [
+    {
+      "id": "cold_create",
+      "kind": "cold_create",
+      "repeats": 3,
+      "note": "连续创建并立即销毁，不含镜像拉取"
+    },
+    {
+      "id": "exec_latency",
+      "kind": "exec_latency",
+      "command": "python3 -c 'print(1)'",
+      "repeats": 7,
+      "note": "同一沙箱内重复 7 次"
+    },
+    {
+      "id": "exec_throughput",
+      "kind": "exec_throughput",
+      "command": "true",
+      "repeats": 20,
+      "note": "连续 20 次 true，统计平均单次成本"
+    },
+    {
+      "id": "file_io_1mib",
+      "kind": "file_io",
+      "bytes": 1048576,
+      "rounds": 3,
+      "note": "1 MiB 文本写 + 读，每轮校验长度"
+    },
+    {
+      "id": "concurrent_create_5",
+      "kind": "concurrent_create",
+      "n": 5,
+      "note": "asyncio.gather 同时发起 5 个创建"
+    },
+    {
+      "id": "teardown",
+      "kind": "teardown",
+      "repeats": 3,
+      "note": "创建后单独计时销毁"
+    },
+    {
+      "id": "pool_3x9",
+      "kind": "pool",
+      "size": 3,
+      "rounds": 9,
+      "note": "预热 3 个，借还 9 次，验证复用与文件状态累积"
+    }
+  ]
+}
