@@ -226,6 +226,11 @@ __marimo__/
 # 数据：仓库只保留最小评测数据集及其说明，随仓库提交
 
 # 运行产物与权重
+# 每个方案自己的运行产物与权重（方案目录自包含，各自忽略）
+methods/*/outputs/
+methods/*/weights/
+
+# 跨方案共享缓存 / 中间产物，以及历史根目录产物 / 权重
 outputs/*
 !outputs/README.md
 weights/*

@@ -27,8 +27,8 @@
         "isolation_failed_signals": 2.0
       },
       "artifacts": {
-        "raw": "outputs/daytona/raw.json",
-        "metrics": "outputs/daytona/metrics.json"
+        "raw": "methods/daytona/outputs/raw.json",
+        "metrics": "methods/daytona/outputs/metrics.json"
       },
       "notes": "计时为端到端（SDK/控制面 RPC），创建不含镜像拉取；隔离分 0–100，权重见 docs/io_contract.md；服务端地址见本地 config.local.env, image=python"
     },
@@ -58,8 +58,8 @@
         "isolation_failed_signals": 0.0
       },
       "artifacts": {
-        "raw": "outputs/e2b/raw.json",
-        "metrics": "outputs/e2b/metrics.json"
+        "raw": "methods/e2b/outputs/raw.json",
+        "metrics": "methods/e2b/outputs/metrics.json"
       },
       "notes": "计时为端到端（SDK/控制面 RPC），创建不含镜像拉取；隔离分 0–100，权重见 docs/io_contract.md；服务端地址见本地 config.local.env, image=base"
     },
@@ -89,8 +89,8 @@
         "isolation_failed_signals": 4.0
       },
       "artifacts": {
-        "raw": "outputs/opensandbox/raw.json",
-        "metrics": "outputs/opensandbox/metrics.json"
+        "raw": "methods/opensandbox/outputs/raw.json",
+        "metrics": "methods/opensandbox/outputs/metrics.json"
       },
       "notes": "计时为端到端（SDK/控制面 RPC），创建不含镜像拉取；隔离分 0–100，权重见 docs/io_contract.md；服务端地址见本地 config.local.env, image=python:3.12-slim"
     }

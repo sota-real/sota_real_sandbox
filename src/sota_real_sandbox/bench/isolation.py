@@ -11,7 +11,7 @@ import re
 import shlex
 
 from ..config import HOST_KERNEL, HOST_PROBE_FILE, LAN_PROBE_URL
-from ..methods.base import Backend, SandboxHandle
+from ..methods_base import Backend, SandboxHandle
 
 PROC_SCAN = (
     "python3 -c \"import glob;"

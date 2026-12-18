@@ -17,7 +17,7 @@ docs/metrics/raw/ranking.json   # 每个有方向指标的从好到差排序
       "method": "<method>",
       "dataset": "sandbox_workloads_v1",
       "metrics": {"isolation_score": 100.0, "cold_create_median_ms": 136.6},
-      "artifacts": {"raw": "outputs/<method>/raw.json", "metrics": "outputs/<method>/metrics.json"},
+      "artifacts": {"raw": "methods/<method>/outputs/raw.json", "metrics": "methods/<method>/outputs/metrics.json"},
       "notes": "计时口径 / 服务端 / 未知信号"
     }
   }
@@ -37,7 +37,7 @@ docs/metrics/raw/ranking.json   # 每个有方向指标的从好到差排序
 
 ## 规则
 
-- 方案专属指标归档在 `docs/methods/<method>/results/{metrics,raw}.json`，不要只留汇总；
+- report 的唯一输入是 `methods/<method>/results/metrics.json`（方案专属归档，不要只留汇总）；
 - 历史证据不要覆盖；重跑后用根 README §变更记录 写一行；
 - 没有本机实测的方案不写数字，只写「未实测」；
 - 指标方向以 `docs/io_contract.md` §5 为准，缺少方向或只记录的指标不进 ranking。

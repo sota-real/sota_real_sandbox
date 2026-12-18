@@ -7,7 +7,7 @@
 - **计时口径**：端到端，从客户端发起 SDK 调用到返回；包含客户端 ↔ 服务端 LAN RTT 与控制面 RPC。
 - **创建耗时不含镜像拉取**；镜像已预拉取，创建只测「分配 + 启动 + 就绪」。
 - **同一客户端、同一份负载、同一轮运行**内比较三个平台；不同日期 / 不同客户端 / 宿主机上跑的数字不可直接横比。
-- **中位数为主**，同时保留 `min / mean / max / n` 原始统计（`outputs/<method>/raw.json`）。
+- **中位数为主**，同时保留 `min / mean / max / n` 原始统计（`methods/<method>/outputs/raw.json`）。
 - **服务方案标「端到端」**，不能与纯函数 / 本地进程内调用横比。
 - 沙盒内探针都用 POSIX shell + `python3`，不依赖 `ps`、`curl` 等非基础工具。
 
@@ -27,13 +27,13 @@
 
 | 字段 | 类型 | 说明 |
 |---|---|---|
-| `method` | str | 方案名，与 `outputs/<method>/`、`docs/methods/<method>/` 一致 |
+| `method` | str | 方案名，与 `methods/<method>/` 目录名一致 |
 | `dataset` | str | 固定负载集名 |
 | `metrics` | dict[str, float] | 统一指标，键名见 §5 |
 | `artifacts` | dict[str, str] | 产物路径（相对仓库根） |
 | `notes` | str | 计时口径 / 服务端 / 失败或未知信号说明 |
 
-`outputs/<method>/raw.json` 额外保存：
+`methods/<method>/outputs/raw.json` 额外保存：
 
 - `perf`：每个 workload 的 `n / min / median / mean / max` 与池化标记序列；
 - `isolation`：每个探针的命令、观测值、结论，以及 `signals` 布尔值；
@@ -42,19 +42,25 @@
 ## 4 产物路径
 
 ```
-outputs/<method>/
-├── metrics.json          # MethodResult（统一指标 + notes）
-└── raw.json              # 性能原始统计 + 隔离探针明细
-docs/methods/<method>/
+methods/<method>/
+├── method.json           # 元数据（name / display_name / stage / status / license / paper / adapter）
+├── adapter.py            # Backend / SandboxHandle 适配器（导出 BACKEND = ...Backend）
 ├── README.md             # 方法报告
 ├── paper/                # 上游链接 / 版本 / 许可
-├── results/              # metrics.json + raw.json 归档 + README
-└── data/                 # 输入与产物说明
+├── results/              # metrics.json + raw.json 归档 + README（入库，report 的唯一输入）
+├── data/                 # 输入与产物说明
+├── outputs/              # 运行产物（gitignore）
+│   ├── metrics.json      # MethodResult（统一指标 + notes）
+│   └── raw.json          # 性能原始统计 + 隔离探针明细
+└── weights/              # 方案专属权重（gitignore，可选）
 docs/metrics/raw/
-├── summary.json          # 跨方案汇总
+├── summary.json          # 跨方案汇总（report 读 methods/*/results/metrics.json）
 └── ranking.json          # 每个有方向指标的排序
 docs/figures/             # compare_*.svg
 ```
+
+- 方案运行产物禁止写到根 `outputs/`（根 `outputs/` 仅放跨方案共享缓存）。
+- 删除方案 = 删除 `methods/<name>/` + 重跑 `report`；无需清理其他目录。
 
 ## 5 指标字段
 
@@ -103,17 +109,17 @@ docs/figures/             # compare_*.svg
 
 ## 7 新增方案的最小要求
 
-1. 在 `src/sota_real_sandbox/methods/<name>.py` 实现 `Backend` / `SandboxHandle`，支持
-   `create / exec / write_text / read_text / close`；
-2. 在 `src/sota_real_sandbox/methods/__init__.py` 注册；
-3. 跑同一份 `data/processed/workloads.json`，输出 `outputs/<name>/{metrics,raw}.json`；
-4. 建 `docs/methods/<name>/` 四件套，写清输入 / 输出 / 计时口径 / 失败模式 / 许可；
-5. 更新根 `README.md` 榜单、`docs/metrics/raw/summary.json` 与 `ranking.json`；
+1. 新建 `methods/<name>/`（snake_case），`method.json` 写齐必填字段；
+2. 在 `methods/<name>/adapter.py` 实现 `Backend` / `SandboxHandle`（支持
+   `create / exec / write_text / read_text / close`）并导出 `BACKEND = ...Backend`；`registry.py` 自动发现，不需要维护中央注册表；
+3. 跑同一份 `data/processed/workloads.json`，输出 `methods/<name>/outputs/{metrics,raw}.json`，并把 `{metrics,raw}.json` 归档到 `methods/<name>/results/`；
+4. 写齐 `methods/<name>/` 四件套，写清输入 / 输出 / 计时口径 / 失败模式 / 许可；
+5. 更新根 `README.md` 榜单，跑 `sota-real-sandbox report` 生成 `docs/metrics/raw/{summary,ranking}.json`；
 6. `pytest tests -q` 全绿、`python scripts/make_figures.py` 无 broken link。
 
 ## 8 失败记录约定
 
-- 平台整体不可达：`outputs/<method>/metrics.json` 写空 `metrics`，`notes` 以 `FAILED:` 开头，
-  `raw.json` 保留 traceback；README 写「未实测」与原因。
+- 平台整体不可达：`methods/<method>/outputs/metrics.json` 写空 `metrics`，`notes` 以 `FAILED:` 开头，
+  `raw.json` 保留 traceback；README 写「未实测」与原因（失败记录不回写 `methods/<method>/results/`，避免覆盖历史证据）。
 - 单个探针失败：该信号记 `None`（0 分），其他探针继续；不要把失败样本从统计里悄悄删掉。
 - 计时异常值不剔除，保留 `min / median / max`；结论以中位数与相对排序为主。

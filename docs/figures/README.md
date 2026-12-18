@@ -24,4 +24,4 @@ README 与 `docs/overview.md` 引用的图都放这里；由 `python scripts/mak
 1. 方案顺序固定为 **E2B → Daytona → OpenSandbox**，配色在各图间保持一致；
 2. 每个面板独立缩放，图注写清「面板是什么、越低/越高越好」；
 3. 改图后跑 `python scripts/make_figures.py`，确认 README 没有断链；
-4. 中间过程图不要放这里，放 `outputs/`。
+4. 中间过程图不要放这里，放 `methods/<name>/outputs/`。

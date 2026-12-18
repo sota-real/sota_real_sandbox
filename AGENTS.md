@@ -24,7 +24,7 @@
 6. **凭据合规**：key / 密码 / IP / 端口只放本地 `config.local.env`（已 gitignore）或环境变量；
    仓库里只留 `config.example.env`（占位符）。
    不要在任何报告、日志、截图里贴出密钥。
-7. **不擅自改动** `docs/metrics/raw/` 与 `docs/methods/*/results/` 里的历史证据；需要替换时在 README
+7. **不擅自改动** `docs/metrics/raw/` 与 `methods/*/results/` 里的历史证据；需要替换时在 README
    §变更记录写一行。
 
 ---
@@ -36,23 +36,26 @@
 | `README.md` | **汇总报告（主文档）**：结论、按维度榜单、带图对比、限制 |
 | `docs/overview.md` | **项目概况**：目标 / 任务定义 / 固定负载 / 评测口径 / 复现 / 目录 |
 | `docs/io_contract.md` | **契约**：输入 / 输出 / 指标字段 / 隔离权重 / 失败约定 |
-| `docs/methods/<name>/` | 每个方案一个文件夹：`README.md` + `paper/` + `results/` + `data/` |
-| `docs/appendix/` | 落选 / 未实测方案（结构同上） |
-| `docs/upstream/` | 服务端版本、上游链接、参考 demo、许可 |
+| `methods/<name>/` | **每个方案一个自包含文件夹（唯一事实来源）**：`method.json + adapter.py + README.md + paper/ + results/ + data/` |
+| `docs/appendix/README.md` | 附录索引：落选 / 未实测方案（方案本体仍在 `methods/<name>/`） |
+| `docs/upstream/README.md` | 上游资料索引：服务端版本、上游链接、参考 demo、许可 |
 | `docs/figures/` | `compare_*.svg` 对比图，`INDEX.md` 由脚本生成 |
-| `docs/metrics/raw/` | `summary.json` + `ranking.json`（证据） |
+| `docs/metrics/raw/` | `summary.json` + `ranking.json`（由 `report` 从 `methods/*/results/metrics.json` 生成） |
 | `src/.../config.py` | 服务端地址、凭据、隔离探针 |
+| `src/.../paths.py` | 统一路径与环境变量（含 `methods_dir()`、`method_outputs_dir()` 等） |
+| `src/.../registry.py` | 方案发现：扫描 `methods/*/method.json`、按路径加载 `adapter.py` 与 `BACKEND` |
+| `src/.../methods_base.py` | 共享基类：`Backend` / `SandboxHandle` / `ExecResult` |
 | `src/.../types.py` | `MethodResult`：所有方案的统一出口 |
 | `src/.../workloads.py` | 固定负载加载与校验 |
-| `src/.../methods/` | E2B / Daytona / OpenSandbox 适配器（`Backend` / `SandboxHandle`） |
 | `src/.../bench/` | `perf.py` 性能负载、`isolation.py` 隔离探针、`runner.py` 折算 |
 | `src/.../metrics/` | 指标 schema、统计、隔离评分、排名 |
 | `src/.../cli/main.py` | `sota-real-sandbox {info,run,report}` |
 | `scripts/fetch_data.py` | 校验 `SOURCES.json`（当前无外部数据） |
 | `scripts/build_dataset.py` | 校验 `workloads.json` → `data/processed/` |
 | `scripts/make_figures.py` | 生成 SVG 对比图 + 索引 + 链接自检 |
-| `data/raw/` `data/processed/` | 原始 / 构建后的固定负载 |
-| `outputs/` `weights/` `third_party/` | 运行产物 / 权重 / 第三方源码（均不入库） |
+| `data/raw/` `data/processed/` | 原始 / 构建后的固定负载（共享） |
+| `config.example.env` `config.local.env` | 配置模板（入库）/ 本地真实凭据（gitignore，根目录共享） |
+| `outputs/` `weights/` `third_party/` | 跨方案共享缓存 / 权重 / 第三方源码（均不入库） |
 
 ---
 
@@ -68,18 +71,19 @@
 
 ### 第 2 步：方案
 
-1. 在 `src/sota_real_sandbox/methods/<name>.py` 实现 `Backend` / `SandboxHandle`：
-   `create / exec / write_text / read_text / close`；
-2. 在 `methods/__init__.py` 的 `BACKENDS` 注册；
+1. 新建 `methods/<name>/`（`<name>` 必须 snake_case，与 `method.json.name` 一致），写 `method.json`；
+2. 在 `methods/<name>/adapter.py` 实现 `Backend` / `SandboxHandle`（继承 `sota_real_sandbox.methods_base`）：
+   `create / exec / write_text / read_text / close`，并导出 `BACKEND = <Backend 子类>`；
 3. 服务端差异（代理地址、认证、镜像）放在适配器或 `config.py`，不要散落在 bench 代码里；
-4. 复现命令写进该方案 `docs/methods/<name>/README.md`。
+4. `registry.py` 自动发现，无需在中央注册表登记；
+5. 复现命令写进该方案 `methods/<name>/README.md`。
 
 ### 第 3 步：指标
 
 1. 所有方案用**同一套** `bench/perf.py` + `bench/isolation.py`；
-2. 原始统计写 `outputs/<method>/raw.json`，统一指标写 `outputs/<method>/metrics.json`；
-3. 归档到 `docs/methods/<name>/results/{metrics,raw}.json`；
-4. 跑 `sota-real-sandbox report` 生成 `docs/metrics/raw/{summary,ranking}.json`。
+2. 原始统计写 `methods/<method>/outputs/raw.json`，统一指标写 `methods/<method>/outputs/metrics.json`；
+3. 归档到 `methods/<name>/results/{metrics,raw}.json`（`run` 会自动写入，入库）；
+4. 跑 `sota-real-sandbox report` 从 `methods/*/results/metrics.json` 生成 `docs/metrics/raw/{summary,ranking}.json`。
 
 ### 第 4 步：图
 
@@ -94,25 +98,35 @@
 
 1. 根 `README.md` = 汇总报告：结论、按用途分档、环境与方法、性能、隔离、分析、限制；
 2. `docs/overview.md` = 项目概况；
-3. 每个方案 `docs/methods/<name>/README.md` 写：定位 / 方法 / 实测 / 优缺点 / 适用 / 复现 / 已知问题；
+3. 每个方案 `methods/<name>/README.md` 写：定位 / 方法 / 实测 / 优缺点 / 适用 / 复现 / 已知问题；
 4. 更新 `docs/README.md`、`docs/upstream/README.md` 与 `docs/metrics/raw/README.md` 的索引。
 
 ---
 
-## 4 目录与命名契约
+## 4 目录与命名契约（强制）
 
-### 4.1 方案文件夹（强制）
+### 4.1 方案文件夹 = 唯一事实来源
 
 ```
-docs/methods/<name>/
-├── README.md     # 定位 / 方法 / 实测 / 优缺点 / 适用 / 复现 / 已知问题
-├── paper/        # 上游链接、版本、许可（不要求 PDF）
-├── results/      # metrics.json + raw.json + README
-└── data/         # README（输入 + outputs 产物路径）
+methods/<name>/
+├── method.json      # 元数据（name / display_name / stage / status / license / paper / adapter）
+├── adapter.py       # Backend 适配器（导出 BACKEND = ...Backend）
+├── README.md        # 定位 / 方法 / 实测 / 优缺点 / 适用 / 复现 / 已知问题
+├── paper/           # 上游链接、版本、许可（不要求 PDF）
+├── results/         # metrics.json + raw.json + README（入库，report 的唯一输入）
+├── data/            # README（输入 + outputs 产物路径）
+├── outputs/         # 运行产物（.gitignore，paths.method_outputs_dir 自动建）
+└── weights/         # 方案专属权重（.gitignore，可选，paths.method_weights_dir）
 ```
 
-- 进榜方案：`docs/methods/<name>/`；
-- 落选 / 未实测：`docs/appendix/methods/<name>/`（结构相同）。
+- **命名**：目录名与 `method.json.name` 一致，必须匹配 `^[a-z][a-z0-9_]*$`（snake_case）。
+- **`method.json` 字段**：
+  - 必填：`name`（= 目录名）、`display_name`、`status`（`leaderboard` | `candidate` | `appendix`）、`license`；
+  - 可选：`stage`（默认 `main`）、`paper`（相对路径）、`adapter`（默认 `adapter.py`）。
+- **落选 / 未实测**：不另建目录，直接用 `status: "appendix"` 并保留完整 `methods/<name>/`。
+- **共享 vs 专属**：共享 `data/` / `docs/` / `scripts/` / `src/` 公共代码；方案专属的代码 / 文档 / 论文 / 指标归档 / 产物 / 权重全部在 `methods/<name>/`；
+  方案专属运行产物禁止写到根 `outputs/`（根 `outputs/` 仅放跨方案共享缓存）。
+- **删除方案**：删掉 `methods/<name>/` → 重跑 `report` → 删根 README 榜单行；无其他位置需要清理。
 
 ### 4.2 图表命名
 
@@ -133,11 +147,12 @@ docs/methods/<name>/
 ## 5 接入一个新方案的 checklist
 
 - [ ] 读官方 README / 文档，确认服务端地址、认证、镜像、许可；
-- [ ] 实现 `methods/<name>.py` 的 `Backend` / `SandboxHandle` 并注册；
-- [ ] 用同一份 `workloads.json` 跑全量，写 `outputs/<name>/{metrics,raw}.json`；
-- [ ] 建 `docs/methods/<name>/` 四件套，归档 `results/{metrics,raw}.json`；
+- [ ] 新建 `methods/<name>/`（snake_case），写齐 `method.json`；
+- [ ] 在 `methods/<name>/adapter.py` 实现 `Backend` / `SandboxHandle` 并导出 `BACKEND`；
+- [ ] 用同一份 `workloads.json` 跑全量，写 `methods/<name>/outputs/{metrics,raw}.json`，归档到 `methods/<name>/results/{metrics,raw}.json`；
+- [ ] 写齐 `methods/<name>/{README.md, paper/, results/, data/}`；
 - [ ] 更新根 `README.md` 榜单与按用途分档；
-- [ ] 更新 `docs/README.md`、`docs/upstream/README.md`；
+- [ ] 更新 `docs/README.md`、`docs/upstream/README.md` 与 `docs/metrics/raw/README.md`；
 - [ ] `pytest tests -q` 全绿、`report` 生成 `summary.json` 与 `ranking.json`；
 - [ ] `python scripts/make_figures.py` 无 broken link；
 - [ ] 确认没有密钥、`config.local.env` 进入待提交列表。
@@ -180,7 +195,10 @@ docs/methods/<name>/
 | 镜像不同 | E2B base / Daytona python / OpenSandbox python:3.12-slim，文件 IO 受工具链影响 |
 | 把 OpenSandbox 当 K8s 后端 | 截至 2026-12-11 OpenSandbox 没有 Kubernetes 后端，只覆盖 server + 容器运行时 |
 | 未知信号当通过 | 探针失败一律按 0 分，并在 `notes` 写明 |
+| 方案产物写到根 outputs/ | 必须用 `paths.method_outputs_dir(name)`；根 `outputs/` 只放共享缓存 |
+| 方案名带 `-` / `.` | 目录名与 `method.json.name` 必须 snake_case（`^[a-z][a-z0-9_]*$`） |
 | 密钥入库 | 只放 `config.local.env`；`config.example.env` 只留占位符 |
+| 图断链 | 移动文档后跑 `scripts/make_figures.py` 自检 |
 | 擅自改历史 | 旧结论只修链接，不改数字；新结论另起一行 |
 
 ---
@@ -190,8 +208,8 @@ docs/methods/<name>/
 - [ ] `README.md`：结论、按用途分档、环境、性能、隔离、分析、复现、限制
 - [ ] `docs/overview.md`：目标 / 固定负载 / 评测口径 / 复现 / 目录
 - [ ] `docs/io_contract.md`：输入 / 输出 / 指标字段 / 隔离权重
-- [ ] `docs/methods/<name>/`：四件套齐全
+- [ ] `methods/<name>/`：`method.json + adapter.py + README.md + paper/ + results/ + data/` 齐全
 - [ ] `docs/metrics/raw/{summary,ranking}.json` 与 README 数字一致
 - [ ] `docs/figures/`：三张对比图，README 已引用
 - [ ] `pytest tests -q` 全绿；`python scripts/make_figures.py` 无 broken link
-- [ ] 没有 `config.local.env`、密钥进入待提交列表
+- [ ] 没有 `config.local.env`、密钥进入待提交列表（`methods/*/outputs/` 与 `methods/*/weights/` 已忽略）

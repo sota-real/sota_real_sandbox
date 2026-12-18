@@ -1,0 +1,31 @@
+{
+  "method": "opensandbox",
+  "dataset": "sandbox_workloads_v1",
+  "metrics": {
+    "cold_create_median_ms": 1261.569,
+    "cold_create_min_ms": 1170.307,
+    "exec_median_ms": 357.262,
+    "exec_min_ms": 264.155,
+    "exec_20_avg_ms": 249.663,
+    "file_write_1mib_median_ms": 176.249,
+    "file_read_1mib_median_ms": 227.36,
+    "concurrent_create_5_ms": 3486.327,
+    "teardown_median_ms": 446.693,
+    "pool_warm_3_ms": 2185.402,
+    "pool_exec_median_ms": 274.03,
+    "file_1mib_verified": 1.0,
+    "pool_reuse_ok": 1.0,
+    "root_writable": 1.0,
+    "uid": 0.0,
+    "visible_mem_gb": 377.41,
+    "nproc": 384.0,
+    "isolation_score": 65.0,
+    "isolation_passed_signals": 5.0,
+    "isolation_failed_signals": 4.0
+  },
+  "artifacts": {
+    "raw": "methods/opensandbox/outputs/raw.json",
+    "metrics": "methods/opensandbox/outputs/metrics.json"
+  },
+  "notes": "计时为端到端（SDK/控制面 RPC），创建不含镜像拉取；隔离分 0–100，权重见 docs/io_contract.md；服务端地址见本地 config.local.env, image=python:3.12-slim"
+}

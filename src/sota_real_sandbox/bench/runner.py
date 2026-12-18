@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from ..config import SERVICE_ENDPOINTS
-from ..methods.base import Backend
+from ..methods_base import Backend
 from ..metrics import isolation_score, ms
 from ..types import MethodResult
 from ..workloads import WorkloadSet
@@ -79,7 +79,7 @@ async def run_backend(name: str, backend: Backend, workloads: WorkloadSet) -> tu
         method=name,
         dataset=workloads.dataset,
         metrics=metrics,
-        artifacts={"raw": f"outputs/{name}/raw.json", "metrics": f"outputs/{name}/metrics.json"},
+        artifacts={"raw": f"methods/{name}/outputs/raw.json", "metrics": f"methods/{name}/outputs/metrics.json"},
         notes=note,
     )
     return result, raw

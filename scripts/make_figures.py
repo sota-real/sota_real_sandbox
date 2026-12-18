@@ -157,7 +157,11 @@ def write_index(fig_dir: Path, groups: dict[str, list[str]]) -> Path:
 
 
 def check_links() -> list[tuple[str, str]]:
-    files = [ROOT / "README.md", *sorted((ROOT / "docs").rglob("*.md"))]
+    files = [
+        ROOT / "README.md",
+        *sorted((ROOT / "docs").rglob("*.md")),
+        *sorted((ROOT / "methods").rglob("*.md")),
+    ]
     bad: list[tuple[str, str]] = []
     for path in files:
         if not path.is_file() or path.name == "INDEX.md" or "_template" in path.parts:

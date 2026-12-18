@@ -1,12 +1,12 @@
 # 上游资料与链接
 
-集中记录各沙盒服务的**官方文档、代码、版本与许可**，以及本地参考 demo。
+集中记录各沙盒服务的**官方文档、代码、版本与许可**，以及本地参考 demo。逐方案的论文 / 资料在 `methods/<name>/paper/README.md`。
 
 | 方案 | 服务端地址 | 版本 | 上游仓库 | 许可 | 本地资料 |
 |---|---|---|---|---|---|
-| E2B | 内网宿主机（api / envd proxy 端口见本地配置） | SDK `2.64.0` | <https://github.com/e2b-dev/e2b> | Apache-2.0 | `../methods/e2b/paper/README.md` |
-| Daytona | 内网宿主机（API / Dex / toolbox 端口见本地配置） | server `v0.187.0`，SDK `0.187.0` | <https://github.com/daytonaio/daytona> | Apache-2.0 | `../methods/daytona/paper/README.md` |
-| OpenSandbox | 内网宿主机（server 端口见本地配置） | server `release-1.2.1`，SDK `1.3.0` | <https://github.com/opensandbox-group/OpenSandbox> | Apache-2.0 | `../methods/opensandbox/paper/README.md` |
+| E2B | 内网宿主机（api / envd proxy 端口见本地配置） | SDK `2.64.0` | <https://github.com/e2b-dev/e2b> | Apache-2.0 | [methods/e2b/paper/README.md](../../methods/e2b/paper/README.md) |
+| Daytona | 内网宿主机（API / Dex / toolbox 端口见本地配置） | server `v0.187.0`，SDK `0.187.0` | <https://github.com/daytonaio/daytona> | Apache-2.0 | [methods/daytona/paper/README.md](../../methods/daytona/paper/README.md) |
+| OpenSandbox | 内网宿主机（server 端口见本地配置） | server `release-1.2.1`，SDK `1.3.0` | <https://github.com/opensandbox-group/OpenSandbox> | Apache-2.0 | [methods/opensandbox/paper/README.md](../../methods/opensandbox/paper/README.md) |
 
 > **后端形态**：截至 2026-12-11，OpenSandbox **没有 Kubernetes 后端**；本项目只评测其 server + 容器运行时
 > 部署形态，不覆盖 K8s 原生调度 / 多节点编排。

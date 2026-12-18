@@ -15,7 +15,7 @@
 
 - **输入**：服务端地址与凭据（本地 `config.local.env`）；固定负载清单 `data/raw/workloads.json`。
 - **输出**：每个平台一份 `MethodResult`，包含统一指标（毫秒、评分、布尔）和原始明细
-  `outputs/<method>/raw.json`。
+  `methods/<method>/outputs/raw.json`。
 - **真值**：沙盒方向没有标注真值；用**确定性探针**代替：`echo` / `python3 -c` / 1 MiB 读写校验 /
   `/proc` 扫描 / 网络访问 / 权限与 cgroup 读取。同一负载在三个平台上应产生可解释的结果。
 - **约束**：服务必须可达；IP / 端口 / 凭据写在本地 `config.local.env`（已 gitignore）；创建耗时不含镜像拉取；
@@ -66,7 +66,9 @@ data/raw/workloads.json ──build──► data/processed/{workloads,MANIFEST}
                                                       │
                                               MethodResult（统一指标）
                                                       │
-                                  outputs/<method>/{metrics,raw}.json
+                              methods/<method>/outputs/{metrics,raw}.json
+                                                      │
+                              methods/<method>/results/{metrics,raw}.json（归档）
                                                       │
                               docs/metrics/raw/{summary,ranking}.json + docs/figures/
 ```
@@ -81,26 +83,29 @@ sota_real_sandbox/
 ├── AGENTS.md                 # 维护手册 / 评测契约 / checklist
 ├── config.example.env        # 模板配置（占位符，可提交）
 ├── config.local.env          # 本地 IP / 端口 / 凭据（gitignore）
+├── methods/                  # 每个方案一个自包含文件夹
+│   ├── e2b/                  # method.json + adapter.py + README.md + paper/ + results/ + data/ + outputs/
+│   ├── daytona/
+│   └── opensandbox/
 ├── docs/
 │   ├── overview.md           # 本页
 │   ├── io_contract.md        # 输入 / 输出 / 指标 / 隔离权重契约
-│   ├── methods/<name>/       # README.md + paper/ + results/ + data/
-│   ├── appendix/             # 落选 / 未实测
-│   ├── upstream/             # 服务端版本、上游链接、参考 demo
+│   ├── README.md             # 文档索引
+│   ├── appendix/             # 落选 / 未实测（索引）
+│   ├── upstream/             # 服务端版本、上游链接、参考 demo（索引）
 │   ├── figures/              # compare_*.svg + INDEX.md
 │   ├── metrics/raw/          # summary.json + ranking.json
 │   └── papers/               # 背景论文
 ├── data/raw/  data/processed/
 ├── src/sota_real_sandbox/
 │   ├── config.py             # 服务端地址、凭据、探针
-│   ├── paths.py  types.py  workloads.py
-│   ├── methods/              # e2b / daytona / opensandbox 适配器
+│   ├── paths.py  registry.py  types.py  workloads.py  methods_base.py
 │   ├── bench/                # perf / isolation / runner
 │   ├── metrics/              # schema / 统计 / 评分 / 排名
 │   └── cli/main.py           # sota-real-sandbox {info,run,report}
 ├── tests/
 ├── scripts/                  # fetch_data / build_dataset / make_figures
-└── outputs/  weights/  third_party/   # 不入库
+└── outputs/  weights/  third_party/   # 共享缓存 / 权重 / 第三方源码（不入库）
 ```
 
 ## 7 复现
@@ -121,7 +126,7 @@ PYTHONPATH=src uv run pytest tests -q
 |---|---|
 | 当前哪个方案最好 | [../README.md](../README.md) |
 | 输入 / 输出 / 指标 / 隔离权重 | [io_contract.md](io_contract.md) |
-| 某个方案的做法、实测、局限 | [methods/](methods/) |
+| 某个方案的做法、实测、局限 | [../methods/](../methods/) |
 | 落选 / 未实测方案 | [appendix/](appendix/) |
 | 服务端版本与上游资料 | [upstream/](upstream/) |
 | 怎么继续找更好的方案 | [../AGENTS.md](../AGENTS.md) |

@@ -5,7 +5,7 @@
 >
 > 项目概况见 [docs/overview.md](docs/overview.md)，维护手册与评测契约见 [AGENTS.md](AGENTS.md)。
 
-本项目由 `sota_real_template` 复制而来（已去除模板 `.git`），按模板的「固定数据 + 统一 `MethodResult` + 单方案四件套」组织。
+本项目由 `sota_real_template` 复制而来（已去除模板 `.git`），按「固定数据 + 统一 `MethodResult` + 方案自包含目录 `methods/<name>/`」组织。
 当前结论全部来自本机于 **2026-12-11** 对上述服务的实测；参考 demo 未随仓库分发，本报告不引用其数字。
 
 ---
@@ -65,7 +65,7 @@
 
 固定负载见 [data/raw/workloads.json](data/raw/workloads.json)（7 项），所有平台跑同一份清单。
 Daytona 默认返回的 toolbox 代理是 `proxy.localhost:30011`，远程客户端不可达；适配器会把它改写为
-服务端主机上的 toolbox 端口（见 [docs/methods/daytona/README.md](docs/methods/daytona/README.md)）。
+服务端主机上的 toolbox 端口（见 [methods/daytona/README.md](methods/daytona/README.md)）。
 
 ---
 
@@ -192,9 +192,9 @@ Daytona 默认返回的 toolbox 代理是 `proxy.localhost:30011`，远程客户
 
 | 方案 | 形态 | 适配器 | 单方案报告 | 原始指标 |
 |---|---|---|---|---|
-| E2B | Firecracker 微虚机 | `src/sota_real_sandbox/methods/e2b.py` | [docs/methods/e2b/](docs/methods/e2b/README.md) | [results/metrics.json](docs/methods/e2b/results/metrics.json) |
-| Daytona | 容器级沙箱 | `src/sota_real_sandbox/methods/daytona.py` | [docs/methods/daytona/](docs/methods/daytona/README.md) | [results/metrics.json](docs/methods/daytona/results/metrics.json) |
-| OpenSandbox | 容器级沙箱 | `src/sota_real_sandbox/methods/opensandbox.py` | [docs/methods/opensandbox/](docs/methods/opensandbox/README.md) | [results/metrics.json](docs/methods/opensandbox/results/metrics.json) |
+| E2B | Firecracker 微虚机 | `methods/e2b/adapter.py` | [methods/e2b/](methods/e2b/README.md) | [results/metrics.json](methods/e2b/results/metrics.json) |
+| Daytona | 容器级沙箱 | `methods/daytona/adapter.py` | [methods/daytona/](methods/daytona/README.md) | [results/metrics.json](methods/daytona/results/metrics.json) |
+| OpenSandbox | 容器级沙箱 | `methods/opensandbox/adapter.py` | [methods/opensandbox/](methods/opensandbox/README.md) | [results/metrics.json](methods/opensandbox/results/metrics.json) |
 
 机器可读汇总：
 
@@ -225,8 +225,8 @@ python scripts/make_figures.py
 PYTHONPATH=src uv run pytest tests -q
 ```
 
-只跑单个平台：`... run daytona`；结果写 `outputs/<method>/{metrics,raw}.json`，再把 `metrics.json` 归档到
-`docs/methods/<method>/results/metrics.json`。
+只跑单个平台：`... run daytona`；结果写 `methods/<method>/outputs/{metrics,raw}.json`，并自动归档到
+`methods/<method>/results/{metrics,raw}.json`。
 
 ---
 
@@ -250,6 +250,7 @@ PYTHONPATH=src uv run pytest tests -q
 | 日期 | 变更 |
 |---|---|
 | 2026-12-11 | 从 `sota_real_template` 复制并去 `.git`；接入内网服务宿主机的 E2B / Daytona / OpenSandbox，完成首轮性能 + 隔离实测 |
+| 2026-12-18 | 目录重构：方案代码 / 文档 / 结果迁入自包含目录 `methods/<name>/`，新增 `registry.py` 自动发现；历史数字未变，仅更新产物路径 |
 
 ---
 

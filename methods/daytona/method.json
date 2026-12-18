@@ -1,0 +1,9 @@
+{
+  "name": "daytona",
+  "display_name": "Daytona",
+  "stage": "main",
+  "status": "leaderboard",
+  "license": "Apache-2.0",
+  "paper": "paper/README.md",
+  "adapter": "adapter.py"
+}

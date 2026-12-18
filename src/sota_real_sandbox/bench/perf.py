@@ -9,7 +9,7 @@ from __future__ import annotations
 import asyncio
 import time
 
-from ..methods.base import Backend, SandboxHandle
+from ..methods_base import Backend, SandboxHandle
 from ..metrics import summarize
 from ..workloads import WorkloadSet
 

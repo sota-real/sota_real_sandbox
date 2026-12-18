@@ -1,13 +1,15 @@
-# 运行产物
+# 跨方案共享缓存
 
-每个方案一个目录：
+本目录仅用于**跨方案共用的缓存 / 中间产物**（默认不入库，见 `.gitignore`）。
 
-```
-outputs/<method>/
-├── metrics.json     # MethodResult（统一指标 + notes）
-└── raw.json         # 性能原始统计 + 隔离探针明细
-```
+- 方案自己的运行产物写到 `methods/<name>/outputs/`（`paths.method_outputs_dir(name)`，已 gitignore）：
 
-- 本目录默认不入库（见 `.gitignore`）；
-- 报告引用的证据请归档到 `docs/methods/<method>/results/` 与 `docs/figures/`；
+  ```
+  methods/<method>/outputs/
+  ├── metrics.json     # MethodResult（统一指标 + notes）
+  └── raw.json         # 性能原始统计 + 隔离探针明细
+  ```
+
+- 跑完 `run` 后 `metrics.json` / `raw.json` 会自动归档到 `methods/<method>/results/`（入库）；
+- 报告引用的证据在 `methods/<method>/results/` 与 `docs/figures/`；
 - 统一指标字段见 [docs/io_contract.md](../docs/io_contract.md) §5。
